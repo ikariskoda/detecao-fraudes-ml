@@ -1,0 +1,11 @@
+{
+  "acuracia": 0.999,
+  "precisao": 1.0,
+  "recall": 0.9667,
+  "f1_score": 0.9831,
+  "roc_auc": 1.0,
+  "transacoes_teste": 2000,
+  "fraudes_teste": 60,
+  "fraudes_detectadas": 58,
+  "falsos_alarmes": 0
+}

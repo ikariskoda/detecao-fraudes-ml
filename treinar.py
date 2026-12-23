@@ -6,6 +6,8 @@ O que o script faz:
 3. Treina uma RandomForest (floresta de árvores de decisão)
 4. Mostra as métricas no teste: acurácia, precisão, recall, F1 e ROC-AUC
 5. Salva a matriz de confusão e a importância das variáveis em graficos/
+6. Salva o modelo treinado em modelo.pkl e as métricas em metricas.json,
+   para classificar transações novas com prever.py
 
 Uso:
     python treinar.py
@@ -13,7 +15,9 @@ Uso:
 """
 
 import argparse
+import json
 
+import joblib
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -106,6 +110,23 @@ def main():
     if args.saida:
         with open(args.saida, "w", encoding="utf-8") as f:
             f.write(relatorio + "\n")
+
+    # Salva o modelo treinado e as métricas para uso posterior (ver prever.py)
+    joblib.dump(modelo, "modelo.pkl")
+    metricas_json = {
+        "acuracia": round(metricas["Acurácia"], 4),
+        "precisao": round(metricas["Precisão"], 4),
+        "recall": round(metricas["Recall"], 4),
+        "f1_score": round(metricas["F1-score"], 4),
+        "roc_auc": round(metricas["ROC-AUC"], 4),
+        "transacoes_teste": int(len(y_teste)),
+        "fraudes_teste": int(y_teste.sum()),
+        "fraudes_detectadas": int(vp),
+        "falsos_alarmes": int(fp),
+    }
+    with open("metricas.json", "w", encoding="utf-8") as f:
+        json.dump(metricas_json, f, indent=2, ensure_ascii=False)
+    print("\nModelo salvo em modelo.pkl e métricas salvas em metricas.json")
 
     # Gráfico 1: matriz de confusão
     fig, ax = plt.subplots(figsize=(6, 5))
