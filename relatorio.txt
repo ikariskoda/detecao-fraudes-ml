@@ -1,0 +1,30 @@
+=== DETECTOR DE FRAUDES — RESULTADOS (base de teste) ===
+Transações no teste: 2000
+Fraudes reais no teste: 60
+
+Acurácia: 0.9990
+Precisão: 1.0000
+Recall: 0.9667
+F1-score: 0.9831
+ROC-AUC: 1.0000
+
+Matriz de confusão (linhas = real, colunas = previsto):
+                 Previsto legítima | Previsto fraude
+Real legítima:     1940          |      0
+Real fraude:          2          |     58
+
+Fraudes detectadas: 58 de 60 (96.7%)
+Fraudes que passaram batido: 2
+Falsos alarmes (legítimas marcadas como fraude): 0
+
+Importância das variáveis (o que mais pesou na decisão):
+  idade_conta_dias: 0.4664
+  distancia_km: 0.2267
+  tentativas_falhas_24h: 0.1112
+  valor: 0.0705
+  dispositivo_novo: 0.0518
+  pais_estrangeiro: 0.0300
+  hora: 0.0234
+  valor_medio_30d: 0.0094
+  online: 0.0085
+  dia_semana: 0.0021
